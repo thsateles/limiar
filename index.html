@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Limiar — protótipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #E7E2D8;
+    --surface: #F7F4EE;
+    --surface-raised: #FFFFFF;
+    --text: #2B2620;
+    --text-secondary: #6B655C;
+    --text-muted: #99927F;
+    --border: #D8D2C2;
+    --rust: #6FA0B8;
+    --rust-soft: #DFEDF3;
+    --forest: #63B39B;
+    --forest-soft: #DFF1EA;
+    --plum: #E8AD73;
+    --plum-soft: #FBECDA;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    font-family: 'IBM Plex Sans', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 16px;
+  }
+  .phone {
+    width: 390px;
+    background: var(--surface);
+    border-radius: 28px;
+    border: 1px solid var(--border);
+    padding: 20px 18px 28px;
+    box-shadow: 0 20px 60px rgba(43,38,32,0.12);
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .brand {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    background: var(--border);
+    border-radius: 10px;
+    padding: 3px;
+    margin-bottom: 20px;
+  }
+  .tab {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px 4px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    color: var(--text-secondary);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .tab.active {
+    background: var(--surface-raised);
+    color: var(--text);
+    font-weight: 500;
+  }
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  .card {
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .card-rust { background: var(--rust-soft); border: none; }
+  .card-title { font-family: 'Fraunces', serif; font-size: 17px; margin: 0 0 4px; }
+  .card-sub { font-size: 13px; color: var(--text-secondary); margin: 0 0 12px; }
+  .btn {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 14px;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .btn-block { width: 100%; }
+  .btn-primary { background: var(--rust); color: #fff; border: none; }
+  .row-between { display: flex; align-items: center; justify-content: space-between; }
+  .label { font-size: 13px; color: var(--text-secondary); margin: 0 0 6px; }
+  input[type="text"] {
+    width: 100%;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    margin-bottom: 16px;
+  }
+  .slider-row { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .slider-row span { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+  input[type="range"] { flex: 1; accent-color: var(--rust); }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tile {
+    aspect-ratio: 1;
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-end;
+    padding: 6px;
+    font-size: 11px;
+    color: #fff;
+  }
+  .tile-rust { background: var(--rust); }
+  .tile-forest { background: var(--forest); }
+  .tile-plum { background: var(--plum); }
+
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin: 10px 0 0; }
+  .legend span { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 5px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot-rust { background: var(--rust); }
+  .dot-forest { background: var(--forest); }
+  .dot-plum { background: var(--plum); }
+
+  .symbol-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .symbol-tag {
+    font-size: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: var(--text-secondary);
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="brand-row">
+    <div class="brand">
+      <svg width="20" height="20" viewBox="0 0 40 40"><path d="M20 4 A16 16 0 1 1 19 4" fill="none" stroke="#B5451F" stroke-width="2.5"/></svg>
+      Limiar
+    </div>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B655C" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="home">início</button>
+    <button class="tab" data-tab="checkin">check-in</button>
+    <button class="tab" data-tab="mapa">mapa</button>
+  </div>
+
+  <!-- HOME -->
+  <div class="screen active" id="home">
+    <div class="card card-rust">
+      <p class="card-title">Bom dia</p>
+      <p class="card-sub">Seu último registro foi há 2 dias</p>
+      <button class="btn btn-primary btn-block" onclick="goTo('checkin')">fazer check-in de hoje</button>
+    </div>
+
+    <div class="card" onclick="goTo('mapa')" style="cursor:pointer;">
+      <div class="row-between" style="margin-bottom:10px;">
+        <p class="label" style="margin:0;">sua espiral</p>
+        <span style="font-size:12px; color:var(--text-muted);">ver mapa →</span>
+      </div>
+      <svg viewBox="0 0 120 90" width="100%">
+        <path d="M 60 15 A 40 40 0 1 1 59 15" fill="none" stroke="var(--border)" stroke-width="1"/>
+        <path d="M 60 30 A 25 25 0 1 1 59 30" fill="none" stroke="var(--border)" stroke-width="1"/>
+        <circle cx="60" cy="45" r="4" fill="var(--plum)"/>
+        <circle cx="60" cy="15" r="4" fill="var(--rust)"/>
+        <circle cx="95" cy="45" r="4" fill="var(--forest)"/>
+      </svg>
+    </div>
+
+    <p class="label">obras recentes</p>
+    <div class="gallery">
+      <div class="tile tile-rust">limiar</div>
+      <div class="tile tile-forest">casa</div>
+      <div class="tile tile-plum">rio</div>
+    </div>
+  </div>
+
+  <!-- CHECK-IN -->
+  <div class="screen" id="checkin">
+    <div class="card">
+      <p class="label">Que símbolo ou imagem insistiu em aparecer essa semana?</p>
+      <input type="text" placeholder="uma porta, um rio, uma casa...">
+
+      <p class="label">Onde você sentiu resistência ou desconforto hoje?</p>
+      <div class="slider-row">
+        <span>conforto</span>
+        <input type="range" min="0" max="10" value="6">
+        <span>sombra</span>
+      </div>
+
+      <p class="label">Qual versão sua apareceu hoje?</p>
+      <div class="slider-row">
+        <span>a de origem</span>
+        <input type="range" min="0" max="10" value="4">
+        <span>a que adapta</span>
+      </div>
+
+      <button class="btn btn-block" style="margin-bottom:8px;">anexar obra de hoje</button>
+      <button class="btn btn-primary btn-block" onclick="goTo('mapa')">enviar</button>
+    </div>
+  </div>
+
+  <!-- MAPA -->
+  <div class="screen" id="mapa">
+    <div class="card">
+      <p class="label">mapa de individuação</p>
+      <svg viewBox="0 0 300 260" width="100%">
+        <path d="M 150 30 A 100 100 0 1 1 149 30" fill="none" stroke="var(--border)" stroke-width="1"/>
+        <path d="M 150 55 A 75 75 0 1 1 149 55" fill="none" stroke="var(--border)" stroke-width="1"/>
+        <path d="M 150 80 A 50 50 0 1 1 149 80" fill="none" stroke="var(--border)" stroke-width="1"/>
+        <path d="M 150 105 A 25 25 0 1 1 149 105" fill="none" stroke="var(--border)" stroke-width="1"/>
+        <circle cx="150" cy="130" r="6" fill="var(--plum)"/>
+        <circle cx="150" cy="30" r="6" fill="var(--rust)"/>
+        <circle cx="225" cy="90" r="6" fill="var(--rust)"/>
+        <circle cx="205" cy="175" r="6" fill="var(--forest)"/>
+        <circle cx="120" cy="195" r="6" fill="var(--forest)"/>
+        <circle cx="165" cy="105" r="6" fill="var(--plum)"/>
+        <text x="150" y="235" text-anchor="middle" font-size="12" fill="#6B655C" font-family="IBM Plex Sans">jan → ago 2026</text>
+      </svg>
+
+      <div class="legend">
+        <span><i class="dot dot-rust"></i>sombra</span>
+        <span><i class="dot dot-forest"></i>persona / adaptação</span>
+        <span><i class="dot dot-plum"></i>self integrado</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="label" style="margin-bottom:8px;">símbolos recorrentes</p>
+      <div class="symbol-tags">
+        <span class="symbol-tag">limiar</span>
+        <span class="symbol-tag">casa</span>
+        <span class="symbol-tag">estrangeiro</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function goTo(name) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+    document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === name));
+  }
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => goTo(tab.dataset.tab));
+  });
+</script>
+
+</body>
+</html>
