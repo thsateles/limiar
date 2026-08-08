@@ -47,7 +47,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
   .brand {
     font-family: 'Fraunces', serif;
@@ -57,13 +57,22 @@
     align-items: center;
     gap: 8px;
   }
+  .brand-right { display: flex; align-items: center; gap: 10px; }
+  .lang-switch { display: flex; gap: 3px; background: var(--border); border-radius: 8px; padding: 2px; }
+  .lang-btn {
+    border: none; background: transparent; font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 11px; font-weight: 500; color: var(--text-secondary);
+    padding: 4px 7px; border-radius: 6px; cursor: pointer;
+  }
+  .lang-btn.active { background: var(--surface-raised); color: var(--text); }
+
   .tabs {
     display: flex;
     gap: 6px;
     background: var(--border);
     border-radius: 10px;
     padding: 3px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
   .tab {
     flex: 1;
@@ -83,6 +92,28 @@
   }
   .screen { display: none; }
   .screen.active { display: block; }
+
+  .path-choice { margin-bottom: 16px; }
+  .path-choice .label { margin-bottom: 8px; }
+  .path-options { display: flex; gap: 8px; }
+  .path-card {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: var(--surface-raised);
+    border-radius: var(--radius);
+    padding: 12px 10px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+  .path-card.active { border-color: var(--rust); background: var(--rust-soft); }
+  .path-card svg { margin-bottom: 6px; display: block; }
+  .path-card-title { font-size: 12.5px; font-weight: 500; color: var(--text); line-height: 1.3; }
+  .path-preview {
+    margin-top: 10px; padding: 12px 14px; background: var(--surface-raised);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    font-size: 12.5px; color: var(--text-secondary); line-height: 1.5;
+  }
 
   .card {
     background: var(--surface-raised);
@@ -123,6 +154,29 @@
   .slider-row span { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
   input[type="range"] { flex: 1; accent-color: var(--rust); }
 
+  .profile-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .avatar {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--rust); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif; font-size: 16px;
+    flex-shrink: 0;
+  }
+  .profile-name { font-family: 'Fraunces', serif; font-size: 16px; margin: 0; }
+  .profile-sub { font-size: 12px; color: var(--text-secondary); margin: 2px 0 0; }
+  .profile-bio {
+    font-size: 13px; font-style: italic; color: var(--text-secondary);
+    margin: 0 0 16px; line-height: 1.5;
+  }
+  .stats-row {
+    display: flex; background: var(--surface-raised); border: 1px solid var(--border);
+    border-radius: var(--radius); margin-bottom: 14px;
+  }
+  .stat { flex: 1; text-align: center; padding: 12px 4px; }
+  .stat + .stat { border-left: 1px solid var(--border); }
+  .stat-num { font-family: 'Fraunces', serif; font-size: 20px; margin: 0; }
+  .stat-label { font-size: 11px; color: var(--text-muted); margin: 2px 0 0; }
+
   .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .tile {
     aspect-ratio: 1;
@@ -160,30 +214,75 @@
 <div class="phone">
   <div class="brand-row">
     <div class="brand">
-      <svg width="20" height="20" viewBox="0 0 40 40"><path d="M20 4 A16 16 0 1 1 19 4" fill="none" stroke="#B5451F" stroke-width="2.5"/></svg>
+      <svg width="20" height="20" viewBox="0 0 40 40"><path d="M20 4 A16 16 0 1 1 19 4" fill="none" stroke="#6FA0B8" stroke-width="2.5"/></svg>
       Limiar
     </div>
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B655C" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+    <div class="brand-right">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-lang="pt">PT</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="es">ES</button>
+      </div>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B655C" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+    </div>
   </div>
 
   <div class="tabs">
-    <button class="tab active" data-tab="home">início</button>
-    <button class="tab" data-tab="checkin">check-in</button>
-    <button class="tab" data-tab="mapa">mapa</button>
+    <button class="tab active" data-tab="home"><span data-i18n="tab_home">início</span></button>
+    <button class="tab" data-tab="checkin"><span data-i18n="tab_checkin">check-in</span></button>
+    <button class="tab" data-tab="mapa"><span data-i18n="tab_mapa">mapa</span></button>
+    <button class="tab" data-tab="sobre"><span data-i18n="tab_sobre">sobre</span></button>
   </div>
 
   <!-- HOME -->
   <div class="screen active" id="home">
+
+    <div class="path-choice">
+      <p class="label" data-i18n="path_label">o que você procura hoje?</p>
+      <div class="path-options">
+        <button class="path-card active" data-path="community">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6FA0B8" stroke-width="1.7"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 2.7-5 6-5s6 2 6 5M10 20c0-3 2.7-5 6-5s6 2 6 5"/></svg>
+          <span class="path-card-title" data-i18n="path_community">comunidade de artistas</span>
+        </button>
+        <button class="path-card" data-path="psych">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6FA0B8" stroke-width="1.7"><path d="M12 21s-7-4.5-9.5-9C.7 8 2.3 4 6.5 4c2 0 3.3 1 4.5 2.5C12.2 5 13.5 4 15.5 4c4.2 0 5.8 4 4 8-2.5 4.5-9.5 9-9.5 9z"/><path d="M9 12h2l1-2 1 3 1-1h1"/></svg>
+          <span class="path-card-title" data-i18n="path_psych">psicólogo especialista</span>
+        </button>
+      </div>
+
+      <div class="path-preview" id="preview-community">
+        <span data-i18n="preview_community">3 artistas da sua jornada publicaram esta semana. Veja como a cultura nova está aparecendo nas obras deles.</span>
+      </div>
+      <div class="path-preview" id="preview-psych" style="display:none;">
+        <span data-i18n="preview_psych">2 psicólogos especializados em aculturação e diáspora perto de você aceitam novos pacientes. Baseado no seu mapa, um deles trabalha com o mesmo padrão de sombra que apareceu nos seus últimos registros.</span>
+      </div>
+    </div>
+
+    <div class="profile-header">
+      <div class="avatar">AD</div>
+      <div>
+        <p class="profile-name">Ana Duarte</p>
+        <p class="profile-sub"><span data-i18n="profile_medium">pintura</span> · Brasil → Portugal · <span data-i18n="profile_since">desde mar 2025</span></p>
+      </div>
+    </div>
+    <p class="profile-bio" data-i18n="profile_bio">"pinto camadas de lugares que já habitei — memória, luz e o que fica pelo caminho."</p>
+
+    <div class="stats-row">
+      <div class="stat"><p class="stat-num">12</p><p class="stat-label" data-i18n="stat_entries">registros</p></div>
+      <div class="stat"><p class="stat-num">5</p><p class="stat-label" data-i18n="stat_months">meses</p></div>
+      <div class="stat"><p class="stat-num">8</p><p class="stat-label" data-i18n="stat_symbols">símbolos</p></div>
+    </div>
+
     <div class="card card-rust">
-      <p class="card-title">Bom dia</p>
-      <p class="card-sub">Seu último registro foi há 2 dias</p>
-      <button class="btn btn-primary btn-block" onclick="goTo('checkin')">fazer check-in de hoje</button>
+      <p class="card-title" data-i18n="greeting_title">Bom dia</p>
+      <p class="card-sub" data-i18n="greeting_sub">Seu último registro foi há 2 dias</p>
+      <button class="btn btn-primary btn-block" onclick="goTo('checkin')" data-i18n="greeting_btn">fazer check-in de hoje</button>
     </div>
 
     <div class="card" onclick="goTo('mapa')" style="cursor:pointer;">
       <div class="row-between" style="margin-bottom:10px;">
-        <p class="label" style="margin:0;">sua espiral</p>
-        <span style="font-size:12px; color:var(--text-muted);">ver mapa →</span>
+        <p class="label" style="margin:0;" data-i18n="spiral_label">sua espiral</p>
+        <span style="font-size:12px; color:var(--text-muted);" data-i18n="spiral_link">ver mapa →</span>
       </div>
       <svg viewBox="0 0 120 90" width="100%">
         <path d="M 60 15 A 40 40 0 1 1 59 15" fill="none" stroke="var(--border)" stroke-width="1"/>
@@ -194,43 +293,43 @@
       </svg>
     </div>
 
-    <p class="label">obras recentes</p>
+    <p class="label" data-i18n="gallery_label">obras recentes</p>
     <div class="gallery">
-      <div class="tile tile-rust">limiar</div>
-      <div class="tile tile-forest">casa</div>
-      <div class="tile tile-plum">rio</div>
+      <div class="tile tile-rust" data-i18n="tag_limiar">limiar</div>
+      <div class="tile tile-forest" data-i18n="tag_casa">casa</div>
+      <div class="tile tile-plum" data-i18n="tag_rio">rio</div>
     </div>
   </div>
 
   <!-- CHECK-IN -->
   <div class="screen" id="checkin">
     <div class="card">
-      <p class="label">Que símbolo ou imagem insistiu em aparecer essa semana?</p>
-      <input type="text" placeholder="uma porta, um rio, uma casa...">
+      <p class="label" data-i18n="q1">Que símbolo ou imagem insistiu em aparecer essa semana?</p>
+      <input type="text" data-i18n-ph="q1_ph" placeholder="uma porta, um rio, uma casa...">
 
-      <p class="label">Onde você sentiu resistência ou desconforto hoje?</p>
+      <p class="label" data-i18n="q2">Onde você sentiu resistência ou desconforto hoje?</p>
       <div class="slider-row">
-        <span>conforto</span>
+        <span data-i18n="q2_left">conforto</span>
         <input type="range" min="0" max="10" value="6">
-        <span>sombra</span>
+        <span data-i18n="q2_right">sombra</span>
       </div>
 
-      <p class="label">Qual versão sua apareceu hoje?</p>
+      <p class="label" data-i18n="q3">Qual versão sua apareceu hoje?</p>
       <div class="slider-row">
-        <span>a de origem</span>
+        <span data-i18n="q3_left">a de origem</span>
         <input type="range" min="0" max="10" value="4">
-        <span>a que adapta</span>
+        <span data-i18n="q3_right">a que adapta</span>
       </div>
 
-      <button class="btn btn-block" style="margin-bottom:8px;">anexar obra de hoje</button>
-      <button class="btn btn-primary btn-block" onclick="goTo('mapa')">enviar</button>
+      <button class="btn btn-block" style="margin-bottom:8px;" data-i18n="attach_btn">anexar obra de hoje</button>
+      <button class="btn btn-primary btn-block" onclick="goTo('mapa')" data-i18n="send_btn">enviar</button>
     </div>
   </div>
 
   <!-- MAPA -->
   <div class="screen" id="mapa">
     <div class="card">
-      <p class="label">mapa de individuação</p>
+      <p class="label" data-i18n="mapa_title">mapa de individuação</p>
       <svg viewBox="0 0 300 260" width="100%">
         <path d="M 150 30 A 100 100 0 1 1 149 30" fill="none" stroke="var(--border)" stroke-width="1"/>
         <path d="M 150 55 A 75 75 0 1 1 149 55" fill="none" stroke="var(--border)" stroke-width="1"/>
@@ -242,35 +341,185 @@
         <circle cx="205" cy="175" r="6" fill="var(--forest)"/>
         <circle cx="120" cy="195" r="6" fill="var(--forest)"/>
         <circle cx="165" cy="105" r="6" fill="var(--plum)"/>
-        <text x="150" y="235" text-anchor="middle" font-size="12" fill="#6B655C" font-family="IBM Plex Sans">jan → ago 2026</text>
+        <text x="150" y="235" text-anchor="middle" font-size="12" fill="#6B655C" font-family="IBM Plex Sans" data-i18n="mapa_date">jan → ago 2026</text>
       </svg>
 
       <div class="legend">
-        <span><i class="dot dot-rust"></i>sombra</span>
-        <span><i class="dot dot-forest"></i>persona / adaptação</span>
-        <span><i class="dot dot-plum"></i>self integrado</span>
+        <span><i class="dot dot-rust"></i><span data-i18n="legend_shadow">sombra</span></span>
+        <span><i class="dot dot-forest"></i><span data-i18n="legend_persona">persona / adaptação</span></span>
+        <span><i class="dot dot-plum"></i><span data-i18n="legend_self">self integrado</span></span>
       </div>
     </div>
 
     <div class="card">
-      <p class="label" style="margin-bottom:8px;">símbolos recorrentes</p>
+      <p class="label" style="margin-bottom:8px;" data-i18n="symbols_title">símbolos recorrentes</p>
       <div class="symbol-tags">
-        <span class="symbol-tag">limiar</span>
-        <span class="symbol-tag">casa</span>
-        <span class="symbol-tag">estrangeiro</span>
+        <span class="symbol-tag" data-i18n="tag_limiar">limiar</span>
+        <span class="symbol-tag" data-i18n="tag_casa">casa</span>
+        <span class="symbol-tag" data-i18n="tag_estrangeiro">estrangeiro</span>
       </div>
     </div>
+  </div>
+
+  <!-- SOBRE -->
+  <div class="screen" id="sobre">
+    <div class="card" style="text-align:center;">
+      <svg width="30" height="30" viewBox="0 0 40 40" style="margin-bottom:8px;"><path d="M20 4 A16 16 0 1 1 19 4" fill="none" stroke="#6FA0B8" stroke-width="2.5"/></svg>
+      <p class="card-title" style="margin-bottom:2px;">Limiar</p>
+      <p class="card-sub" style="margin-bottom:0;" data-i18n="about_tagline">arte como bússola na travessia entre culturas</p>
+    </div>
+
+    <div class="card">
+      <p class="label" style="margin-bottom:6px;" data-i18n="about_what_title">o que é</p>
+      <p class="card-sub" style="margin-bottom:0;" data-i18n="about_what_text">Um espaço para artistas que vivem entre culturas registrarem, através das próprias obras, como a experiência de mudança os transforma por dentro.</p>
+    </div>
+
+    <div class="card">
+      <p class="label" style="margin-bottom:6px;" data-i18n="about_why_title">por que existe</p>
+      <p class="card-sub" style="margin-bottom:0;" data-i18n="about_why_text">Quando mudamos de cultura, mudamos como criamos. O Limiar nasce de uma parceria entre arte e psicologia junguiana para tornar essa transformação visível — não como diagnóstico, mas como jornada de individuação.</p>
+    </div>
+
+    <div class="card">
+      <p class="label" style="margin-bottom:6px;" data-i18n="about_how_title">como funciona</p>
+      <p class="card-sub" style="margin-bottom:0;" data-i18n="about_how_text">A cada check-in, você registra um símbolo, uma tensão, uma obra. Com o tempo, isso forma um mapa: sua espiral pessoal de individuação.</p>
+    </div>
+
+    <p style="font-size:11px; color:var(--text-muted); text-align:center; margin-top:6px;" data-i18n="about_footer">criado em parceria com uma psicóloga especialista em aculturação</p>
   </div>
 
 </div>
 
 <script>
+  const translations = {
+    pt: {
+      tab_home: "início", tab_checkin: "check-in", tab_mapa: "mapa",
+      path_label: "o que você procura hoje?",
+      path_community: "comunidade de artistas",
+      path_psych: "psicólogo especialista",
+      preview_community: "3 artistas da sua jornada publicaram esta semana. Veja como a cultura nova está aparecendo nas obras deles.",
+      preview_psych: "2 psicólogos especializados em aculturação e diáspora perto de você aceitam novos pacientes. Baseado no seu mapa, um deles trabalha com o mesmo padrão de sombra que apareceu nos seus últimos registros.",
+      profile_medium: "pintura", profile_since: "desde mar 2025",
+      profile_bio: "\"pinto camadas de lugares que já habitei — memória, luz e o que fica pelo caminho.\"",
+      stat_entries: "registros", stat_months: "meses", stat_symbols: "símbolos",
+      greeting_title: "Bom dia", greeting_sub: "Seu último registro foi há 2 dias",
+      greeting_btn: "fazer check-in de hoje",
+      spiral_label: "sua espiral", spiral_link: "ver mapa →",
+      gallery_label: "obras recentes",
+      tag_limiar: "limiar", tag_casa: "casa", tag_rio: "rio", tag_estrangeiro: "estrangeiro",
+      q1: "Que símbolo ou imagem insistiu em aparecer essa semana?", q1_ph: "uma porta, um rio, uma casa...",
+      q2: "Onde você sentiu resistência ou desconforto hoje?", q2_left: "conforto", q2_right: "sombra",
+      q3: "Qual versão sua apareceu hoje?", q3_left: "a de origem", q3_right: "a que adapta",
+      attach_btn: "anexar obra de hoje", send_btn: "enviar",
+      mapa_title: "mapa de individuação", mapa_date: "jan → ago 2026",
+      legend_shadow: "sombra", legend_persona: "persona / adaptação", legend_self: "self integrado",
+      symbols_title: "símbolos recorrentes",
+      tab_sobre: "sobre",
+      about_tagline: "arte como bússola na travessia entre culturas",
+      about_what_title: "o que é",
+      about_what_text: "Um espaço para artistas que vivem entre culturas registrarem, através das próprias obras, como a experiência de mudança os transforma por dentro.",
+      about_why_title: "por que existe",
+      about_why_text: "Quando mudamos de cultura, mudamos como criamos. O Limiar nasce de uma parceria entre arte e psicologia junguiana para tornar essa transformação visível — não como diagnóstico, mas como jornada de individuação.",
+      about_how_title: "como funciona",
+      about_how_text: "A cada check-in, você registra um símbolo, uma tensão, uma obra. Com o tempo, isso forma um mapa: sua espiral pessoal de individuação.",
+      about_footer: "criado em parceria com uma psicóloga especialista em aculturação"
+    },
+    en: {
+      tab_home: "home", tab_checkin: "check-in", tab_mapa: "map",
+      path_label: "what are you looking for today?",
+      path_community: "artist community",
+      path_psych: "specialist psychologist",
+      preview_community: "3 artists on your journey posted this week. See how the new culture is showing up in their work.",
+      preview_psych: "2 psychologists specialized in acculturation and diaspora near you are taking new patients. Based on your map, one of them works with the same shadow pattern that's shown up in your recent entries.",
+      profile_medium: "painting", profile_since: "since mar 2025",
+      profile_bio: "\"I paint layers of places I've lived in — memory, light, and what stays along the way.\"",
+      stat_entries: "entries", stat_months: "months", stat_symbols: "symbols",
+      greeting_title: "Good morning", greeting_sub: "Your last entry was 2 days ago",
+      greeting_btn: "do today's check-in",
+      spiral_label: "your spiral", spiral_link: "view map →",
+      gallery_label: "recent works",
+      tag_limiar: "threshold", tag_casa: "home", tag_rio: "river", tag_estrangeiro: "foreigner",
+      q1: "What symbol or image kept appearing this week?", q1_ph: "a door, a river, a house...",
+      q2: "Where did you feel resistance or discomfort today?", q2_left: "comfort", q2_right: "shadow",
+      q3: "Which version of you showed up today?", q3_left: "the original one", q3_right: "the adapting one",
+      attach_btn: "attach today's work", send_btn: "send",
+      mapa_title: "individuation map", mapa_date: "jan → aug 2026",
+      legend_shadow: "shadow", legend_persona: "persona / adaptation", legend_self: "integrated self",
+      symbols_title: "recurring symbols",
+      tab_sobre: "about",
+      about_tagline: "art as a compass through the crossing between cultures",
+      about_what_title: "what it is",
+      about_what_text: "A space for artists living between cultures to record, through their own work, how the experience of change transforms them from within.",
+      about_why_title: "why it exists",
+      about_why_text: "When we change culture, we change how we create. Limiar was born from a partnership between art and Jungian psychology to make that transformation visible — not as a diagnosis, but as a journey of individuation.",
+      about_how_title: "how it works",
+      about_how_text: "With each check-in, you record a symbol, a tension, a piece of work. Over time, this forms a map: your own individuation spiral.",
+      about_footer: "created in partnership with a psychologist specialized in acculturation"
+    },
+    es: {
+      tab_home: "inicio", tab_checkin: "check-in", tab_mapa: "mapa",
+      path_label: "¿qué buscas hoy?",
+      path_community: "comunidad de artistas",
+      path_psych: "psicólogo especialista",
+      preview_community: "3 artistas de tu misma travesía publicaron esta semana. Mira cómo la nueva cultura aparece en sus obras.",
+      preview_psych: "2 psicólogos especializados en aculturación y diáspora cerca de ti aceptan nuevos pacientes. Según tu mapa, uno de ellos trabaja con el mismo patrón de sombra que apareció en tus últimos registros.",
+      profile_medium: "pintura", profile_since: "desde mar 2025",
+      profile_bio: "\"pinto capas de lugares que ya habité — memoria, luz y lo que queda en el camino.\"",
+      stat_entries: "registros", stat_months: "meses", stat_symbols: "símbolos",
+      greeting_title: "Buenos días", greeting_sub: "Tu último registro fue hace 2 días",
+      greeting_btn: "hacer el check-in de hoy",
+      spiral_label: "tu espiral", spiral_link: "ver mapa →",
+      gallery_label: "obras recientes",
+      tag_limiar: "umbral", tag_casa: "casa", tag_rio: "río", tag_estrangeiro: "extranjero",
+      q1: "¿Qué símbolo o imagen insistió en aparecer esta semana?", q1_ph: "una puerta, un río, una casa...",
+      q2: "¿Dónde sentiste resistencia o incomodidad hoy?", q2_left: "comodidad", q2_right: "sombra",
+      q3: "¿Qué versión tuya apareció hoy?", q3_left: "la de origen", q3_right: "la que se adapta",
+      attach_btn: "adjuntar obra de hoy", send_btn: "enviar",
+      mapa_title: "mapa de individuación", mapa_date: "ene → ago 2026",
+      legend_shadow: "sombra", legend_persona: "persona / adaptación", legend_self: "self integrado",
+      symbols_title: "símbolos recurrentes",
+      tab_sobre: "acerca",
+      about_tagline: "el arte como brújula en la travesía entre culturas",
+      about_what_title: "qué es",
+      about_what_text: "Un espacio para que artistas que viven entre culturas registren, a través de sus propias obras, cómo la experiencia del cambio los transforma por dentro.",
+      about_why_title: "por qué existe",
+      about_why_text: "Cuando cambiamos de cultura, cambiamos cómo creamos. Limiar nace de una alianza entre arte y psicología junguiana para hacer visible esa transformación — no como diagnóstico, sino como un viaje de individuación.",
+      about_how_title: "cómo funciona",
+      about_how_text: "En cada check-in registras un símbolo, una tensión, una obra. Con el tiempo, eso forma un mapa: tu propia espiral de individuación.",
+      about_footer: "creado en alianza con una psicóloga especialista en aculturación"
+    }
+  };
+
+  function applyLang(lang) {
+    const dict = translations[lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+      const key = el.getAttribute('data-i18n-ph');
+      if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+    });
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  }
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+
   function goTo(name) {
     document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
     document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === name));
   }
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => goTo(tab.dataset.tab));
+  });
+
+  document.querySelectorAll('.path-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.path-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+      document.getElementById('preview-community').style.display = card.dataset.path === 'community' ? 'block' : 'none';
+      document.getElementById('preview-psych').style.display = card.dataset.path === 'psych' ? 'block' : 'none';
+    });
   });
 </script>
 
