@@ -114,6 +114,62 @@
     border: 1px solid var(--border); border-radius: var(--radius);
     font-size: 12.5px; color: var(--text-secondary); line-height: 1.5;
   }
+  #psych-search {
+    width: 100%; font-family: 'IBM Plex Sans', sans-serif; font-size: 13px;
+    padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); margin-bottom: 10px;
+  }
+  .psych-item { border-top: 1px solid var(--border); padding: 10px 0; }
+  .psych-item:first-of-type { border-top: none; padding-top: 2px; }
+  .psych-row { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .psych-avatar {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    background: var(--forest); color: #fff; font-family: 'Fraunces', serif;
+    font-size: 13px; display: flex; align-items: center; justify-content: center;
+  }
+  .psych-name { font-size: 13px; font-weight: 500; color: var(--text); margin: 0; }
+  .psych-spec { font-size: 11.5px; color: var(--text-muted); margin: 1px 0 0; }
+  .psych-chevron { margin-left: auto; flex-shrink: 0; transition: transform 0.15s; }
+  .psych-item.open .psych-chevron { transform: rotate(90deg); }
+  .psych-bio {
+    display: none; font-size: 12px; color: var(--text-secondary);
+    line-height: 1.5; margin: 8px 0 0 42px;
+  }
+  .psych-item.open .psych-bio { display: block; }
+  .psych-schedule-btn {
+    display: none; align-items: center; gap: 6px; margin: 10px 0 0 42px;
+    font-size: 12px; font-weight: 500; color: #fff; background: var(--forest);
+    border: none; border-radius: 8px; padding: 7px 12px; text-decoration: none;
+    width: fit-content;
+  }
+  .psych-item.open .psych-schedule-btn { display: inline-flex; }
+
+  .path-back {
+    display: inline-block; font-size: 12px; color: var(--text-muted);
+    cursor: pointer; margin-bottom: 10px;
+  }
+  .feed-post { border-top: 1px solid var(--border); padding: 12px 0; }
+  .feed-post:first-of-type { border-top: none; padding-top: 2px; }
+  .feed-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .feed-avatar {
+    width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+    color: #fff; font-family: 'Fraunces', serif; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .feed-name { font-size: 12.5px; font-weight: 500; color: var(--text); margin: 0; }
+  .feed-meta { font-size: 11px; color: var(--text-muted); margin: 1px 0 0; }
+  .feed-tile {
+    height: 60px; border-radius: 8px; display: flex; align-items: center;
+    justify-content: center; color: #fff; font-size: 11px; margin-bottom: 8px;
+  }
+  .feed-caption { font-size: 12px; font-style: italic; color: var(--text); margin: 0 0 8px; }
+  .feed-comments { margin-bottom: 8px; }
+  .feed-comment { font-size: 11.5px; color: var(--text-secondary); margin: 0 0 3px; }
+  .feed-comment-input {
+    width: 100%; font-family: 'IBM Plex Sans', sans-serif; font-size: 12px;
+    padding: 6px 9px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--surface);
+  }
 
   .card {
     background: var(--surface-raised);
@@ -240,7 +296,7 @@
     <div class="path-choice">
       <p class="label" data-i18n="path_label">o que você procura hoje?</p>
       <div class="path-options">
-        <button class="path-card active" data-path="community">
+        <button class="path-card" data-path="community">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6FA0B8" stroke-width="1.7"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 2.7-5 6-5s6 2 6 5M10 20c0-3 2.7-5 6-5s6 2 6 5"/></svg>
           <span class="path-card-title" data-i18n="path_community">comunidade de artistas</span>
         </button>
@@ -250,11 +306,89 @@
         </button>
       </div>
 
-      <div class="path-preview" id="preview-community">
-        <span data-i18n="preview_community">3 artistas da sua jornada publicaram esta semana. Veja como a cultura nova está aparecendo nas obras deles.</span>
+      <div class="path-preview" id="preview-community" style="display:none;">
+        <span class="path-back" onclick="backToChoice()" data-i18n="path_back">← voltar</span>
+        <div class="feed-post">
+          <div class="feed-header">
+            <div class="feed-avatar" style="background:var(--forest);">JL</div>
+            <div>
+              <p class="feed-name">Julia Lima</p>
+              <p class="feed-meta" data-i18n="feed1_meta">Brasil → Canadá · símbolo: porta</p>
+            </div>
+          </div>
+          <div class="feed-tile tile-forest" data-i18n="feed_tile_label">obra</div>
+          <p class="feed-caption" data-i18n="feed1_caption">"a porta da nova casa ainda parece emprestada"</p>
+          <div class="feed-comments">
+            <p class="feed-comment"><b>Diego:</b> <span data-i18n="feed1_comment">isso ressoa muito comigo</span></p>
+          </div>
+          <input type="text" class="feed-comment-input" data-i18n-ph="feed_comment_ph" placeholder="comentar..." onkeydown="if(event.key==='Enter'&&this.value.trim()){this.previousElementSibling.insertAdjacentHTML('beforeend','<p class=\'feed-comment\'><b>Você:</b> '+this.value+'</p>');this.value='';}">
+        </div>
+        <div class="feed-post">
+          <div class="feed-header">
+            <div class="feed-avatar" style="background:var(--plum);">MB</div>
+            <div>
+              <p class="feed-name">Marco Bittencourt</p>
+              <p class="feed-meta" data-i18n="feed2_meta">Brasil → Alemanha · símbolo: inverno</p>
+            </div>
+          </div>
+          <div class="feed-tile tile-plum" data-i18n="feed_tile_label">obra</div>
+          <p class="feed-caption" data-i18n="feed2_caption">"esse inverno pintei mais cinza do que eu queria admitir"</p>
+          <div class="feed-comments">
+            <p class="feed-comment"><b>Ana:</b> <span data-i18n="feed2_comment">eu também senti isso no meu primeiro inverno fora</span></p>
+          </div>
+          <input type="text" class="feed-comment-input" data-i18n-ph="feed_comment_ph" placeholder="comentar..." onkeydown="if(event.key==='Enter'&&this.value.trim()){this.previousElementSibling.insertAdjacentHTML('beforeend','<p class=\'feed-comment\'><b>Você:</b> '+this.value+'</p>');this.value='';}">
+        </div>
       </div>
       <div class="path-preview" id="preview-psych" style="display:none;">
-        <span data-i18n="preview_psych">2 psicólogos especializados em aculturação e diáspora perto de você aceitam novos pacientes. Baseado no seu mapa, um deles trabalha com o mesmo padrão de sombra que apareceu nos seus últimos registros.</span>
+        <span class="path-back" onclick="backToChoice()" data-i18n="path_back">← voltar</span>
+        <input type="text" id="psych-search" data-i18n-ph="psych_search_ph" placeholder="buscar por nome ou especialidade...">
+        <div id="psych-list">
+          <div class="psych-item" data-search="mariana costa aculturação diáspora latina acculturation latin diaspora aculturación">
+            <div class="psych-row" onclick="this.parentElement.classList.toggle('open')">
+              <div class="psych-avatar">MC</div>
+              <div>
+                <p class="psych-name">Mariana Costa</p>
+                <p class="psych-spec" data-i18n="psych1_spec">aculturação e diáspora latina</p>
+              </div>
+              <svg class="psych-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#99927F" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </div>
+            <p class="psych-bio" data-i18n="psych1_bio">Psicóloga clínica há 8 anos, atende em português e espanhol. Trabalha com brasileiros e latino-americanos vivendo na Europa, com foco em identidade e pertencimento.</p>
+            <a class="psych-schedule-btn" href="https://wa.me/5511999990001" target="_blank" rel="noopener">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm4.4 12.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.1 0-.3 0-.4-.1-.1-.5-1.3-.7-1.7-.2-.5-.4-.4-.5-.4h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.4.1.2 1.6 2.4 3.8 3.4 1.7.7 1.7.5 2 .4.4-.1 1.2-.5 1.4-1 .2-.5.2-.9.1-1z"/></svg>
+              <span data-i18n="psych_schedule_btn">agendar conversa inicial</span>
+            </a>
+          </div>
+          <div class="psych-item" data-search="carol teles junguiana imigração jungian immigration junguiana inmigración">
+            <div class="psych-row" onclick="this.parentElement.classList.toggle('open')">
+              <div class="psych-avatar">CT</div>
+              <div>
+                <p class="psych-name">Carol Teles</p>
+                <p class="psych-spec" data-i18n="psych2_spec">psicologia junguiana e imigração</p>
+              </div>
+              <svg class="psych-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#99927F" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </div>
+            <p class="psych-bio" data-i18n="psych2_bio">Formada em abordagem junguiana, especialista em processos de individuação em contextos de mudança cultural. Atende online em três idiomas.</p>
+            <a class="psych-schedule-btn" href="https://wa.me/5511999990002" target="_blank" rel="noopener">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm4.4 12.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.1 0-.3 0-.4-.1-.1-.5-1.3-.7-1.7-.2-.5-.4-.4-.5-.4h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.4.1.2 1.6 2.4 3.8 3.4 1.7.7 1.7.5 2 .4.4-.1 1.2-.5 1.4-1 .2-.5.2-.9.1-1z"/></svg>
+              <span data-i18n="psych_schedule_btn">agendar conversa inicial</span>
+            </a>
+          </div>
+          <div class="psych-item" data-search="sofia menezes arteterapia art therapy arteterapia">
+            <div class="psych-row" onclick="this.parentElement.classList.toggle('open')">
+              <div class="psych-avatar">SM</div>
+              <div>
+                <p class="psych-name">Sofia Menezes</p>
+                <p class="psych-spec" data-i18n="psych3_spec">terapia através da arte</p>
+              </div>
+              <svg class="psych-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#99927F" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+            </div>
+            <p class="psych-bio" data-i18n="psych3_bio">Combina escuta clínica com práticas de arteterapia, ajudando artistas em transição cultural a processar a experiência através da própria obra.</p>
+            <a class="psych-schedule-btn" href="https://wa.me/5511999990003" target="_blank" rel="noopener">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm4.4 12.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.1 0-.3 0-.4-.1-.1-.5-1.3-.7-1.7-.2-.5-.4-.4-.5-.4h-.4c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.4.1.2 1.6 2.4 3.8 3.4 1.7.7 1.7.5 2 .4.4-.1 1.2-.5 1.4-1 .2-.5.2-.9.1-1z"/></svg>
+              <span data-i18n="psych_schedule_btn">agendar conversa inicial</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -423,7 +557,24 @@
       about_how_title: "como funciona",
       about_how_text: "A cada check-in, você registra um símbolo, uma tensão, uma obra. Com o tempo, isso forma um mapa: sua espiral pessoal de individuação.",
       about_footer: "criado em parceria com uma psicóloga especialista em aculturação",
-      spiral_caption: "cada ponto é um registro seu — quanto mais perto do centro, mais integrada a jornada"
+      spiral_caption: "cada ponto é um registro seu — quanto mais perto do centro, mais integrada a jornada",
+      psych_search_ph: "buscar por nome ou especialidade...",
+      psych1_spec: "aculturação e diáspora latina",
+      psych1_bio: "Psicóloga clínica há 8 anos, atende em português e espanhol. Trabalha com brasileiros e latino-americanos vivendo na Europa, com foco em identidade e pertencimento.",
+      psych2_spec: "psicologia junguiana e imigração",
+      psych2_bio: "Formada em abordagem junguiana, especialista em processos de individuação em contextos de mudança cultural. Atende online em três idiomas.",
+      psych3_spec: "terapia através da arte",
+      psych3_bio: "Combina escuta clínica com práticas de arteterapia, ajudando artistas em transição cultural a processar a experiência através da própria obra.",
+      psych_schedule_btn: "agendar conversa inicial",
+      feed_tile_label: "obra",
+      feed_comment_ph: "comentar...",
+      feed1_meta: "Brasil → Canadá · símbolo: porta",
+      feed1_caption: "\"a porta da nova casa ainda parece emprestada\"",
+      feed1_comment: "isso ressoa muito comigo",
+      feed2_meta: "Brasil → Alemanha · símbolo: inverno",
+      feed2_caption: "\"esse inverno pintei mais cinza do que eu queria admitir\"",
+      feed2_comment: "eu também senti isso no meu primeiro inverno fora",
+      path_back: "← voltar"
     },
     en: {
       tab_home: "home", tab_checkin: "check-in", tab_mapa: "map",
@@ -456,7 +607,24 @@
       about_how_title: "how it works",
       about_how_text: "With each check-in, you record a symbol, a tension, a piece of work. Over time, this forms a map: your own individuation spiral.",
       about_footer: "created in partnership with a psychologist specialized in acculturation",
-      spiral_caption: "each dot is one of your entries — the closer to the center, the more integrated the journey"
+      spiral_caption: "each dot is one of your entries — the closer to the center, the more integrated the journey",
+      psych_search_ph: "search by name or specialty...",
+      psych1_spec: "acculturation and latin diaspora",
+      psych1_bio: "Clinical psychologist with 8 years of experience, sees patients in Portuguese and Spanish. Works with Brazilians and Latin Americans living in Europe, focused on identity and belonging.",
+      psych2_spec: "jungian psychology and immigration",
+      psych2_bio: "Trained in the Jungian approach, specialized in individuation processes in contexts of cultural change. Sees patients online in three languages.",
+      psych3_spec: "art therapy",
+      psych3_bio: "Combines clinical listening with art therapy practices, helping artists in cultural transition process their experience through their own work.",
+      psych_schedule_btn: "schedule an initial chat",
+      feed_tile_label: "artwork",
+      feed_comment_ph: "comment...",
+      feed1_meta: "Brazil → Canada · symbol: door",
+      feed1_caption: "\"the door of the new house still feels borrowed\"",
+      feed1_comment: "this really resonates with me",
+      feed2_meta: "Brazil → Germany · symbol: winter",
+      feed2_caption: "\"this winter I painted more gray than I wanted to admit\"",
+      feed2_comment: "I felt that too in my first winter abroad",
+      path_back: "← back"
     },
     es: {
       tab_home: "inicio", tab_checkin: "check-in", tab_mapa: "mapa",
@@ -489,7 +657,24 @@
       about_how_title: "cómo funciona",
       about_how_text: "En cada check-in registras un símbolo, una tensión, una obra. Con el tiempo, eso forma un mapa: tu propia espiral de individuación.",
       about_footer: "creado en alianza con una psicóloga especialista en aculturación",
-      spiral_caption: "cada punto es un registro tuyo — cuanto más cerca del centro, más integrado el viaje"
+      spiral_caption: "cada punto es un registro tuyo — cuanto más cerca del centro, más integrado el viaje",
+      psych_search_ph: "buscar por nombre o especialidad...",
+      psych1_spec: "aculturación y diáspora latina",
+      psych1_bio: "Psicóloga clínica con 8 años de experiencia, atiende en portugués y español. Trabaja con brasileños y latinoamericanos que viven en Europa, con foco en identidad y pertenencia.",
+      psych2_spec: "psicología junguiana e inmigración",
+      psych2_bio: "Formada en el enfoque junguiano, especialista en procesos de individuación en contextos de cambio cultural. Atiende en línea en tres idiomas.",
+      psych3_spec: "terapia a través del arte",
+      psych3_bio: "Combina escucha clínica con prácticas de arteterapia, ayudando a artistas en transición cultural a procesar la experiencia a través de su propia obra.",
+      psych_schedule_btn: "agendar conversación inicial",
+      feed_tile_label: "obra",
+      feed_comment_ph: "comentar...",
+      feed1_meta: "Brasil → Canadá · símbolo: puerta",
+      feed1_caption: "\"la puerta de la casa nueva todavía parece prestada\"",
+      feed1_comment: "esto resuena mucho conmigo",
+      feed2_meta: "Brasil → Alemania · símbolo: invierno",
+      feed2_caption: "\"ese invierno pinté más gris de lo que quería admitir\"",
+      feed2_comment: "yo también sentí eso en mi primer invierno afuera",
+      path_back: "← volver"
     }
   };
 
@@ -517,6 +702,12 @@
     tab.addEventListener('click', () => goTo(tab.dataset.tab));
   });
 
+  function backToChoice() {
+    document.querySelectorAll('.path-card').forEach(c => c.classList.remove('active'));
+    document.getElementById('preview-community').style.display = 'none';
+    document.getElementById('preview-psych').style.display = 'none';
+  }
+
   document.querySelectorAll('.path-card').forEach(card => {
     card.addEventListener('click', () => {
       document.querySelectorAll('.path-card').forEach(c => c.classList.remove('active'));
@@ -525,6 +716,17 @@
       document.getElementById('preview-psych').style.display = card.dataset.path === 'psych' ? 'block' : 'none';
     });
   });
+
+  const psychSearch = document.getElementById('psych-search');
+  if (psychSearch) {
+    psychSearch.addEventListener('input', () => {
+      const q = psychSearch.value.trim().toLowerCase();
+      document.querySelectorAll('.psych-item').forEach(item => {
+        const match = item.dataset.search.toLowerCase().includes(q);
+        item.style.display = match ? 'block' : 'none';
+      });
+    });
+  }
 </script>
 
 </body>
